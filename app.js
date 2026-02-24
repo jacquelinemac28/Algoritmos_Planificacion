@@ -5,6 +5,8 @@ const QUEUE_Y = 40;
 const QUEUE_GAP = 55;
 let visualQueue = [];
 
+const cards = document.querySelectorAll('.info-card');
+
 // ================= TABLA =================
 function fillProcessTable() {
     const tbody = document.getElementById("process-table-body");
