@@ -50,7 +50,7 @@ function createClientElement(proc) {
     div.style.left = QUEUE_X + "px";
 
     div.innerHTML = `
-        <span class="client-name">${proc.nombre}</span>
+        <span class="client-name">${proc.nombre+proc.prioridad}</span>
         <img src="${proc.imagen}" class="client-img">
         <span class="client-time">${proc.tiempo}s</span>
 
