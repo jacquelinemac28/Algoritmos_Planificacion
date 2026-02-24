@@ -1,0 +1,254 @@
+/* Paleta de colores */
+:root {
+  --navy: #2F4156;
+  --teal: #567C8D;
+  --skyblue: #C8D9E6;
+  --beige: #F5EFEB;
+  --white: #FFFFFF;
+  --shadow: rgba(0, 0, 0, 0.15);
+}
+
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--beige);
+  color: var(--navy);
+  line-height: 1.5;
+}
+
+/* Header */
+.header {
+  background: linear-gradient(90deg, var(--navy), var(--teal));
+  color: var(--white);
+  text-align: center;
+  padding: 25px 10px;
+  box-shadow: 0 4px 8px var(--shadow);
+  font-size: 1.8rem;
+}
+
+/* Main container */
+.simulation-container {
+  display: flex;
+  justify-content: center;
+  padding: 30px 10px;
+}
+
+.algorithm-info {
+  display: flex;
+  width: 100%;
+  max-width: 1200px;
+  gap: 20px;
+}
+
+/* Tarjetas info */
+.info-card {
+  padding: 20px;
+  border-radius: 15px;
+  background-color: var(--skyblue);
+  box-shadow: 0 4px 12px var(--shadow);
+  transition: transform 0.2s;
+}
+
+.info-card:hover {
+  transform: translateY(-5px);
+}
+
+/* Lados */
+.info-left, .info-right {
+  width: 25%;
+}
+
+.animation-card {
+  width: 50%;
+  background-color: var(--white);
+  border-radius: 15px;
+  padding: 20px;
+  box-shadow: 0 4px 12px var(--shadow);
+  position: relative;
+  text-align: center;
+}
+
+/* Área de animación */
+#animation-area {
+  height: 280px;
+  margin: 25px 0;
+  border: 2px dashed var(--teal);
+  border-radius: 15px;
+  position: relative;
+  overflow: hidden;
+  background-color: var(--beige);
+}
+
+/* Botón iniciar simulación */
+.btn-teal {
+  background-color: var(--teal);
+  color: var(--white);
+  border: none;
+  padding: 12px 20px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.btn-teal:hover {
+  background-color: var(--navy);
+}
+
+/* Control inferior */
+.control-container {
+  display: flex;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: 20px auto 50px;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+/* Botones tipo card */
+.algorithm-buttons {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.btn-algorithm {
+  background-color: var(--white);
+  border: 2px solid var(--teal);
+  border-radius: 15px;
+  padding: 15px;
+  width: 120px;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: 0 4px 12px var(--shadow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  transition: transform 0.2s, background 0.3s;
+}
+
+.btn-algorithm img {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.btn-algorithm:hover {
+  transform: translateY(-5px);
+  background-color: var(--skyblue);
+}
+
+/* Tabla de procesos con ID */
+.process-table-card {
+  width: 50%;
+  background-color: var(--white);
+  border-radius: 15px;
+  padding: 15px;
+  box-shadow: 0 4px 12px var(--shadow);
+}
+
+.process-table-card table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.process-table-card th, .process-table-card td {
+  border: 1px solid var(--teal);
+  padding: 10px;
+  text-align: center;
+}
+
+.process-table-card th {
+  background-color: var(--teal);
+  color: var(--white);
+  font-weight: bold;
+  font-size: 0.95rem;
+}
+
+.process-table-card td {
+  font-size: 0.9rem;
+}
+
+/* Ventajas/Desventajas */
+#ventajas-list h4 {
+  color: var(--navy);
+  margin-top: 10px;
+  margin-bottom: 5px;
+  border-bottom: 1px solid var(--teal);
+  padding-bottom: 3px;
+}
+
+/* Bibliotecario (CPU) */
+.cpu {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  text-align: center;
+}
+
+.cpu img {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  border: 3px solid var(--navy);
+  background-color: var(--white);
+}
+
+.cpu span {
+  display: block;
+  font-weight: bold;
+  font-size: 0.85rem;
+  color: var(--navy);
+}
+
+/* Cliente animado */
+.client {
+  position: absolute;
+  left: 10px;
+  bottom: 20px;
+  width: 70px;
+  text-align: center;
+  transition: left linear;
+}
+
+.client img {
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  border: 2px solid var(--teal);
+}
+
+.client span {
+  font-size: 0.75rem;
+  font-weight: bold;
+}
+
+.client.executing img {
+  box-shadow: 0 0 15px #567C8D;
+  transform: scale(1.05);
+}
+
+/* Barra de progreso */
+.progress-bar {
+  width: 100%;
+  height: 6px;
+  background-color: #C8D9E6;
+  border-radius: 5px;
+  overflow: hidden;
+  margin-top: 4px;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background-color: #567C8D;
+  transition: width linear;
+}

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Algoritmos de planificación - Simulación Biblioteca Central Perk</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script>
+        const algorithmsInfo = {
+            "FIFO": {
+                descripcion: "Atiende primero al cliente que llegó primero (First In, First Out).",
+                ventajas: "Sencillo de implementar, justo con los clientes según orden de llegada.",
+                desventajas: "Puede generar tiempos de espera largos para clientes con procesos cortos."
+            },
+            "SFJ": {
+                descripcion: "Se atiende primero al cliente con menor tiempo de atención.",
+                ventajas: "Minimiza el tiempo promedio de espera.",
+                desventajas: "Clientes con procesos largos pueden esperar demasiado."
+            },
+            "PRIORIDAD": {
+                descripcion: "Se atiende primero al cliente con mayor prioridad (número menor = más alta).",
+                ventajas: "Permite atender clientes más importantes primero.",
+                desventajas: "Clientes de baja prioridad pueden sufrir retrasos largos."
+            },
+            "RR": {
+                descripcion: "Se atiende cada cliente por un tiempo fijo (quantum). Si no termina, vuelve al final de la fila.",
+                ventajas: "Justo para todos, evita que un cliente acapare la atención.",
+                desventajas: "Puede aumentar el tiempo total de atención si hay muchos clientes."
+            },
+            "POLITICA": {
+                descripcion: "Se atiende primero por prioridad; en caso de empate, se atiende al cliente con menor tiempo de atención.",
+                ventajas: "Combina lo mejor de prioridad y SFJ.",
+                desventajas: "Un poco más complejo de implementar."
+            }
+        };
+    </script>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <h1>Algoritmos de planificación - Simulación Biblioteca Central Perk</h1>
+    </header>
+
+    <!-- Main container -->
+    <main class="simulation-container">
+        <div class="algorithm-info">
+            <!-- Info izquierda -->
+            <div id="descripcion" class="info-card info-left">
+                <h3>Descripción del algoritmo</h3>
+                <p>Seleccione un algoritmo para ver la descripción aquí.</p>
+            </div>
+
+            <!-- Animación central -->
+            <div class="animation-card animation-center">
+                <h2 id="algorithm-name">Seleccione un algoritmo</h2>
+                <div id="animation-area" class="animation-area">
+                    <!-- Bibliotecario (CPU) -->
+                    <div id="cpu" class="cpu">
+                        <img src="./assets/bibliotecario.png" alt="Bibliotecario">
+                        <span>CPU<br>Bibliotecario</span>
+                    </div>
+                </div>
+                <button id="start-simulation" class="btn-teal">Iniciar simulación</button>
+            </div>
+
+            <!-- Info derecha -->
+            <div id="ventajas" class="info-card info-right">
+                <h3>Ventajas / Desventajas</h3>
+                <div id="ventajas-list">
+                    <h4>Ventajas</h4>
+                    <p>Seleccione un algoritmo para ver las ventajas.</p>
+                    <h4>Desventajas</h4>
+                    <p>Seleccione un algoritmo para ver las desventajas.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Control inferior -->
+    <section class="control-container">
+        <!-- Botones tipo card -->
+        <div class="algorithm-buttons">
+            <button class="btn-algorithm" data-alg="FIFO">
+                <img src="assets/FIFO.png" alt="FIFO">
+                <span>FIFO</span>
+            </button>
+            <button class="btn-algorithm" data-alg="SFJ">
+                <img src="assets/SJF.png" alt="SFJ">
+                <span>SFJ</span>
+            </button>
+            <button class="btn-algorithm" data-alg="PRIORIDAD">
+                <img src="assets/priority.png" alt="Prioridad">
+                <span>Prioridad</span>
+            </button>
+            <button class="btn-algorithm" data-alg="RR">
+                <img src="assets/round_robin.png" alt="Round Robin">
+                <span>Round Robin</span>
+            </button>
+            <button class="btn-algorithm" data-alg="POLITICA">
+                <img src="assets/priority.png" alt="Por política">
+                <span>Por política</span>
+            </button>
+        </div>
+
+        <!-- Tabla de procesos con ID -->
+        <div class="process-table-card">
+            <h3>Datos de los procesos</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Tiempo</th>
+                        <th>Prioridad</th>
+                    </tr>
+                </thead>
+                <tbody id="process-table-body">
+                    <!-- Se llenará con JS desde el JSON -->
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <script src="./processes.js"></script>
+    <script src="./app.js"></script>
+</body>
+
+</html>
